@@ -1,6 +1,6 @@
 {
   "name": "quest-3d-theater",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Watch 3D films together on Meta Quest headsets, streamed from your own computer over home Wi-Fi.",
   "private": true,
   "type": "module",

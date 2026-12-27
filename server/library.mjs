@@ -257,7 +257,7 @@ export class Library {
   }
   // Shelf picture: the most colourful, well-lit frame out of 24, ignoring frames with black borders.
   async still(r) {
-    const { src, map, tone, before = [], oneEye } = this.source(r), crop = oneEye ? '' : leftEye(r.layout), times = Array.from({ length: 24 }, (_, k) => r.duration * (0.06 + 0.78 * k / 23)), scored = [];
+    const { src, map, tone, before = [], oneEye } = this.source(r), { layout, aspect } = r, crop = oneEye ? '' : leftEye(layout), times = Array.from({ length: 24 }, (_, k) => r.duration * (0.06 + 0.78 * k / 23)), scored = [];
     const look = async t => {
       const px = await this.run(this.ffmpeg, ['-v', 'error', '-nostdin', '-ss', String(t), ...before, '-i', src, '-map', map, '-frames:v', '1', '-vf', `${crop}scale=48:27:flags=area,format=rgb24`, '-f', 'rawvideo', '-'], { raw: true }).catch(() => null);
       if (px?.length !== 3888) return;
@@ -267,8 +267,8 @@ export class Library {
     };
     await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while (times.length) await look(times.shift()); }));
     const t = scored.sort((a, b) => b[0] - a[0])[0]?.[1] ?? r.duration * 0.3, tmp = this.at(r.id, '.tmp.jpg');
-    await this.run(this.ffmpeg, ['-v', 'error', '-nostdin', '-y', '-ss', String(t), ...before, '-i', src, '-map', map, '-frames:v', '1', '-vf', `${tone}${crop}scale=1280:${even(1280 / r.aspect)}`, '-q:v', '3', '-update', '1', tmp]);
-    fs.renameSync(tmp, this.at(r.id, '.jpg')); r.look = Date.now(); r.eye = r.layout;
+    await this.run(this.ffmpeg, ['-v', 'error', '-nostdin', '-y', '-ss', String(t), ...before, '-i', src, '-map', map, '-frames:v', '1', '-vf', `${tone}${crop}scale=1280:${even(1280 / aspect)}`, '-q:v', '3', '-update', '1', tmp]);
+    fs.renameSync(tmp, this.at(r.id, '.jpg')); r.look = Date.now(); r.eye = layout;
   }
   // The film's average colour four times a second for the room lights, and pictures for seeking.
   // First a quick pass over key frames only: pictures within a minute, up to ten seconds off. Then every frame, for exact ones.

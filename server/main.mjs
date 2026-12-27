@@ -325,7 +325,8 @@ const front = net.createServer(sock => {
 const tries = [...new Set([set.port, 80, 8080, 8090, 0])];
 const listen = () => new Promise(ok => { const next = () => { const p = tries.shift(); front.once('error', e => { log(`port ${p}`, e.code || String(e)); tries.length ? next() : process.exit(1); }); front.listen(p, '0.0.0.0', () => { front.removeAllListeners('error'); front.on('error', e => log('server', String(e))); port = front.address().port; ok(); }); }; next(); });
 await listen();
-const url = `http://127.0.0.1:${port}/desk/?k=${KEY}`;
+// Written the way browsers write it (no ":80"), because the window compares it with where it is being sent.
+const url = new URL(`http://127.0.0.1:${port}/desk/?k=${KEY}`).href;
 log(`theater open on port ${port}`);
 getTools();
 
