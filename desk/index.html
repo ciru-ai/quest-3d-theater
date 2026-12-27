@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quest 3D Theater</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="desk.css">
+<script>/*setup*/</script>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/jsm/"}}</script>
+</head>
+<body>
+<main id="booth" aria-label="The theater">
+  <canvas id="room" aria-hidden="true"></canvas>
+  <p id="door">In the headset's browser, go to <strong id="address"></strong></p>
+  <div id="looks" role="radiogroup" aria-label="Look of the theater">
+    <button role="radio" data-look-is="ciru">Ciru</button><button role="radio" data-look-is="plain">Plain</button>
+  </div>
+  <section id="invite" hidden>
+    <p>In the headset's browser, go to</p>
+    <strong id="bigaddress"></strong>
+    <p id="first">The first time, the headset warns that the page is not private, because this computer made its own certificate. Choose Advanced, then Proceed.</p>
+    <p id="walled" hidden>Windows Firewall is keeping the headsets out. <button id="letin" class="word">Let them in</button></p>
+  </section>
+  <div id="names"></div>
+  <section id="deck">
+    <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15l13-7.5z"/><path class="hold" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/></svg></button>
+    <div id="now">
+      <h1 id="title"></h1>
+      <p id="detail"><span id="facts"></span><button id="kind" class="word" title="Change this if the picture on the screen looks doubled or squashed"></button></p>
+    </div>
+    <p id="clock"></p>
+    <input id="seek" type="range" min="0" max="1000" step="any" value="0" aria-label="Place in the film">
+    <canvas id="peek" width="240" height="180" hidden aria-hidden="true"></canvas>
+  </section>
+</main>
+<aside id="films" aria-label="Films">
+  <header><h2>Films</h2><p id="space"></p></header>
+  <ul id="list"></ul>
+  <footer>
+    <p id="folder"></p>
+    <div><button id="openfolder" class="word">Open the folder</button><button id="changefolder" class="word">Use another folder</button></div>
+  </footer>
+</aside>
+<section id="lab" hidden aria-label="Being converted">
+  <div id="what"><p id="labtitle"></p><p id="labsay"></p></div>
+  <p id="pct"></p>
+  <div id="strip" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+  <p id="labnext"></p>
+</section>
+<dialog id="ask"><form method="dialog"><h2></h2><p></p><label hidden><span>Folder path</span><input type="text" spellcheck="false" autocomplete="off"></label><p class="wrong" role="alert"></p><div><button value="no" class="quiet">Cancel</button><button value="yes" class="main"></button></div></form></dialog>
+<p id="gone" hidden>The theater has stopped. Close this window and start it again.</p>
+<script type="module" src="desk.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theater</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script>/*setup*/</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+</head>
+<body>
+<div id="still"></div>
+<main>
+  <img id="emblem" src="looks/ciru.png" alt="Ciru">
+  <section>
+  <h1 id="title">Theater</h1>
+  <p id="line"></p>
+  <div id="seats"></div>
+  <button id="go" disabled>Pick your seat</button>
+  </section>
+</main>
+<div id="strip" aria-label="Videos"></div>
+<video id="film" playsinline preload="auto" crossorigin="anonymous"></video>
+<script type="module" src="app.js"></script>
+</body>
+</html>
